@@ -4,6 +4,8 @@
 
 Author: Yufei · 2026-04-22
 
+代码仓库：<https://github.com/entpyf/SP00-SPP1-Niche-2026>
+
 ---
 
 ## 一句话目的
