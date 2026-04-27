@@ -1,0 +1,76 @@
+[workspace]
+name        = "SP00-SPP1-Niche-2026"
+description = "SPP1 Macrophage spatial niche analysis (RCTD + NMF niche) — Yufei 2026-04-22"
+authors     = ["Yufei <panyufei_01@example>"]
+channels    = ["conda-forge", "bioconda"]
+platforms   = ["linux-64"]
+
+[tasks]
+setup      = "Rscript scripts/20260422_00_setup_env.R"
+build-ref  = "Rscript scripts/20260422_01_build_tumor_reference.R"
+rctd-mrq   = "Rscript scripts/20260422_02_RCTD_MRQ.R"
+visualize  = "Rscript scripts/20260422_03_visualize_SPP1_Macro.R"
+niche      = "Rscript scripts/20260422_04_SPP1_niche_MRQ.R"
+
+# ------------------------------------------------------------------
+# 依赖分两类：
+#   1) conda-forge/bioconda 有的 R 包 —— 直接 pixi 管理
+#   2) conda 没有的（spacexr / RcppML） —— 由 scripts/20260422_00_setup_env.R
+#      用 remotes::install_github / install.packages 在 pixi 环境内安装
+# ------------------------------------------------------------------
+[dependencies]
+# --- R 核心 ---
+r-base          = ">=4.4,<4.5"
+r-seurat        = ">=5.1"
+r-seuratobject  = ">=5.0"
+r-matrix        = ">=1.6"
+r-remotes       = "*"
+r-devtools      = "*"
+
+# --- 数据处理 ---
+r-qs            = "*"
+r-tidyverse     = "*"
+r-glue          = "*"
+r-plyr          = "*"
+
+# --- 空间邻域与 NMF ---
+r-dbscan        = "*"
+r-pbapply       = "*"
+r-rhpcblasctl   = "*"
+r-rcpp          = "*"
+r-rcpparmadillo = "*"
+r-rcppeigen     = "*"
+
+# --- 集成 / 其它分析工具 ---
+r-harmony       = "*"
+
+# --- 绘图 ---
+r-ggsci         = "*"
+r-cowplot       = "*"
+r-patchwork     = "*"
+r-ggplot2       = "*"
+r-cairo         = "*"
+
+# --- Heatmap ---
+bioconductor-complexheatmap = "*"
+
+# --- spacexr 的上游依赖（conda 有，预先装避免 install_github 时再编译） ---
+r-doparallel    = "*"
+r-foreach       = "*"
+r-quadprog      = "*"
+r-reshape2      = "*"
+r-locfit        = "*"
+r-irlba         = "*"
+r-mgcv          = "*"
+
+# --- 编译工具（从 GitHub 装 R 包需要） ---
+gxx             = "*"
+gcc             = "*"
+make            = "*"
+pkg-config      = "*"
+r-pals = ">=1.10,<2"
+r-fields = ">=17.1,<18"
+r-compquadform = ">=1.4.4,<2"
+r-rfast = ">=2.1.5.2,<3"
+r-locfdr = ">=1.1_8,<2"
+r-metafor = ">=4.8_0,<5"

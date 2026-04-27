@@ -1,0 +1,23 @@
+# pixi 环境与锁文件（仅忽略 .pixi 目录；pixi.lock 应随仓库提交）
+.pixi/
+
+# R 工作历史与临时文件
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+
+# 输出数据
+output/reference/*.qs
+output/RCTD/*.qs
+output/niche/*.qs
+tmp/
+
+# 图片输出保留追踪（便于 review 结果）
+!output/plots/**/*.png
+!output/plots/**/*.pdf
+
+# 系统
+.DS_Store
+Thumbs.db

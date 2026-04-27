@@ -1,0 +1,6 @@
+sample	raw_spots	filtered_spots	n_celltypes	elapsed_min	seurat_qs	rctd_rds
+QJF	601	509	21	7.82882311741511	output/RCTD/QJF.Seurat.RCTD.qs	output/RCTD/QJF.RCTD.rds
+PYY	1006	996	21	11.19237292210261	output/RCTD/PYY.Seurat.RCTD.qs	output/RCTD/PYY.RCTD.rds
+ZF	862	853	21	9.377228558063507	output/RCTD/ZF.Seurat.RCTD.qs	output/RCTD/ZF.RCTD.rds
+ZMX	798	754	21	8.875147326787312	output/RCTD/ZMX.Seurat.RCTD.qs	output/RCTD/ZMX.RCTD.rds
+ZYY	1636	1615	21	16.0211523214976	output/RCTD/ZYY.Seurat.RCTD.qs	output/RCTD/ZYY.RCTD.rds
