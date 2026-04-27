@@ -35,6 +35,7 @@
 
 ## 相关文档
 
-- 人类可读总览：`README.md`、`docs/project_plan.md`、`RESULT_INDEX.md`（若存在）。
+- 对外（GitHub）`README.md` 刻意简短；**完整路径、参数、流程、输出清单** 以 `docs/project_plan.md` 为准。
+- 人类可读总览与索引：`docs/project_plan.md`、`RESULT_INDEX.md`（若存在）。
 
 最后更新：2026-04-26（空间安全色、跨切片一致、共识解读说明、`plot_spatial_factor` 图例、`Macro_subtypes` 全片）。
